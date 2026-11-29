@@ -7,11 +7,20 @@ import RelationsSection from "./components/RelationsSection/RelationsSection";
 import TrailerSection from "./components/TrailerSection/TrailerSection";
 import SkeletonTitle from "./components/SkeletonTitle/SkeletonTitle";
 import RecommendationsSection from "./components/RecommendationsSection/RecommendationsSection";
+import useAnimeFavorites from "../../hooks/useAnimeFavorites";
+import useAnimeList from "../../hooks/useAnimeList";
 
 const AnimeDetails = () => {
   const { id } = useParams();
 
   const { anime, animeTitle, clearDescription, loading } = useAnimeDetails(Number(id));
+
+  const { isFavorite, addFavorite, removeFavorite, isLoading, isPending } =
+    useAnimeFavorites();
+
+  const { getWatchStatus, setStatus, isLoading: animeListLoading } = useAnimeList();
+
+  const currentStatus = anime ? getWatchStatus(anime.id) : null;
 
   return (
     <div className={s.titlePage}>
@@ -19,7 +28,23 @@ const AnimeDetails = () => {
         <SkeletonTitle />
       ) : (
         <>
-          <AnimeHeader anime={anime} animeTitle={animeTitle} />
+          <AnimeHeader
+            anime={anime}
+            animeTitle={animeTitle}
+            isFavorite={isFavorite(anime.id)}
+            removeFavorite={removeFavorite.mutate}
+            addFavorite={addFavorite.mutate}
+            disabled={isLoading || isPending}
+            status={currentStatus}
+            onStatusChange={(newStatus) => {
+              setStatus.mutate({
+                animeId: anime?.id,
+                status: newStatus,
+              });
+            }}
+            disabledSelect={animeListLoading || setStatus.isPending}
+          />
+
           {clearDescription && (
             <div className={s.section}>
               <p className={s.sectionTitle}>Description</p>

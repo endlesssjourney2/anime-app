@@ -1,0 +1,99 @@
+.watchList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  transition: background-color 0.2s ease;
+}
+
+.item:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item:hover {
+  background-color: var(--color-card-hover);
+}
+
+.img {
+  width: 65px;
+  height: 85px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.title:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-meta);
+}
+
+.status {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.completed {
+  color: var(--color-watch-completed);
+  background-color: var(--color-watch-completed-bg);
+  border-color: var(--color-watch-completed-border);
+}
+
+.watching {
+  color: var(--color-watch-watching);
+  background-color: var(--color-watch-watching-bg);
+  border-color: var(--color-watch-watching-border);
+}
+
+.planned {
+  color: var(--color-watch-planned);
+  background-color: var(--color-watch-planned-bg);
+  border-color: var(--color-watch-planned-border);
+}
+
+.on_hold {
+  color: var(--color-watch-on-hold);
+  background-color: var(--color-watch-on-hold-bg);
+  border-color: var(--color-watch-on-hold-border);
+}
+
+.dropped {
+  color: var(--color-watch-dropped);
+  background-color: var(--color-watch-dropped-bg);
+  border-color: var(--color-watch-dropped-border);
+}

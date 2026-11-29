@@ -9,6 +9,8 @@ import useWatchList from "../../hooks/useWatchList";
 import WatchList from "./components/WatchList/WatchList";
 import StatusTabs from "./components/StatusTabs/StatusTabs";
 import useAnimeList from "../../hooks/useAnimeList";
+import SortSelect from "../../features/components/SortSelect/SortSelect";
+import { SORT_OPTIONS } from "../../constants/filtersOptions";
 
 const Profile = () => {
   const {
@@ -28,7 +30,7 @@ const Profile = () => {
 
   const { getWatchStatus } = useAnimeList(watchStatus);
 
-  const { watchList } = useWatchList(watchStatus);
+  const { watchList, sort, setSort } = useWatchList(watchStatus);
 
   const { user, loading: authLoading } = useAuth();
 
@@ -49,7 +51,11 @@ const Profile = () => {
         actionLoading={actionLoading}
         actions={{ editProfile, editBanner, editAvatar, removeAvatar, removeBanner }}
       />
-      <StatusTabs status={watchStatus} onChange={setWatchStatus} />
+      <div className={s.top}>
+        <StatusTabs status={watchStatus} onChange={setWatchStatus} />
+        <SortSelect sort={sort} setSort={setSort} options={SORT_OPTIONS} />
+      </div>
+
       <WatchList watchList={watchList} getWatchStatus={getWatchStatus} />
     </div>
   );
